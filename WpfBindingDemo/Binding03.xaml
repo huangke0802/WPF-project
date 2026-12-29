@@ -17,7 +17,17 @@
 
         <TextBlock Text="EmployeeList" Margin="10" />
 
-        <ListBox Height="200" Name="ListBoxEmployee"/>
+        <ListBox Height="200" Name="ListBoxEmployee">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Id}" Margin="2" />
+                        <TextBlock Text="{Binding Name}" Margin="2" />
+                        <TextBlock Text="{Binding Score}" Margin="2" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
 
     </StackPanel>
 </Window>

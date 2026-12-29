@@ -35,7 +35,7 @@ namespace WpfBindingDemo
             // 指定集合类型的源和目标
             this.ListBoxEmployee.ItemsSource = employeeList; ;
 
-            this.ListBoxEmployee.DisplayMemberPath = "Name";
+            //this.ListBoxEmployee.DisplayMemberPath = "Name";
         }
     }
 }

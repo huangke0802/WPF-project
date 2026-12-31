@@ -8,5 +8,11 @@
     <Compile Update="Binding03.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Binding04.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="ValidationAndConvert.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
 </Project>

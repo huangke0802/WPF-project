@@ -17,6 +17,14 @@ namespace WpfBindingDemo
     /// </summary>
     public partial class ValidationAndConvert : Window
     {
+        private List<TulingModel> tulingModels = new List<TulingModel>(){
+            new TulingModel(){CategoryProp=Category.Akun, Name="Akun1"},
+            new TulingModel(){CategoryProp=Category.Akun, Name="Akun2"},
+            new TulingModel(){CategoryProp=Category.Xj , Name="Xj"},
+            new TulingModel(){CategoryProp=Category.Xc, Name="Xc"},
+            new TulingModel(){CategoryProp=Category.Xj , Name="Xj2"},
+        };
+
         public ValidationAndConvert()
         {
             InitializeComponent();
@@ -40,6 +48,25 @@ namespace WpfBindingDemo
 
             this.textBoxOne.SetBinding(TextBox.TextProperty, binding);
             this.textBoxOne.AddHandler(Validation.ErrorEvent, new RoutedEventHandler(ValidationErrorMethod));
+
+            this.listBoxAkun.ItemsSource = this.tulingModels;
+
+
+            // 多路绑定代码
+            var textBox1Binding = new Binding("Text") { Source = this.textBox1 };
+            var textBox2Binding = new Binding("Text") { Source = this.textBox2 };
+            var textBox3Binding = new Binding("Text") { Source = this.textBox3 };
+            var textBox4Binding = new Binding("Text") { Source = this.textBox4 };
+
+            var mb = new MultiBinding() { Mode = BindingMode.OneWay};
+            mb.Bindings.Add(textBox1Binding);
+            mb.Bindings.Add(textBox2Binding);
+            mb.Bindings.Add(textBox3Binding);
+            mb.Bindings.Add(textBox4Binding);
+            mb.Converter = new TulingMultiConverter();
+
+            this.loginBtn.SetBinding(Button.IsEnabledProperty, mb);
+ 
         }
 
         private void ValidationErrorMethod(object sender, RoutedEventArgs e)
